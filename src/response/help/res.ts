@@ -1,14 +1,14 @@
 import vPlatform, { selects } from '@src/response/index';
 import { Image, Text, useMessage } from 'alemonjs';
 import Help from '@src/img/src/views/XHelp';
-import { renderComponentToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from 'jsxp';
 import config from './config.json';
 
 export const regular = /^(!|！|\/)?code(s|u|m)?(-help|h|-h)$/;
 
 const res = onResponse(selects, async e => {
   const [message] = useMessage(e);
-  const pic = await renderComponentToBuffer('help/', Help, { data: config });
+  const pic = await renderComponentIsHtmlToBuffer(Help, { data: config }).catch(() => null);
 
   if (pic) {
     void message.send(format(Image(pic)));

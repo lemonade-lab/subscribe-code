@@ -1,3 +1,4 @@
-find . -name ".DS_Store" -type f -delete
-npm run format
-npm run check-format
+#!/usr/bin/env sh
+set -e
+
+npx lint-staged

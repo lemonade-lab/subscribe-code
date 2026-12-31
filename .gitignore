@@ -10,3 +10,12 @@ yarn.lock
 /.data
 /alemon*
 /gui
+
+# Local development
+.DS_Store
+.env
+.eslintcache
+.cache/
+coverage/
+
+/.lvy/

@@ -1,14 +1,36 @@
-# Node dependencies
-node_modules
-
-# alemon dev/config
+node_modules/
+/dist/
+/lib/
+/build/
+/coverage/
+/logs/
 /data/
-
-# Logs
-logs
+.cache/
 *.log
-
-# Local env files
+.env
 .env.*
+/alemon.config.yaml
+yarn.lock
+package-lock.json
+
+# Project
+dist/
+lib/
+build/
+logs/
+.eslintcache
+*.config.js
+*.config.ts
+lvy.config.ts
+jsxp.config.tsx
+*.json
+!package.json
+.DS_Store
+.env*
+.git/
+.vscode/
+.idea/
+frontend/dist/
+frontend/build/
+testone/
 !.env.example
-.cache

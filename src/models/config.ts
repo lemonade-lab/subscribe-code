@@ -32,12 +32,18 @@ export const setCodeConfig = (key: string, value: string | number) => {
   config.saveValue(val);
 };
 
+function matches(entries: string[] | Record<string, boolean>, id: string): boolean {
+  if (Array.isArray(entries)) { return entries.includes(id); }
+
+  return Object.hasOwn(entries, id) && entries[id] === true;
+}
+
 export function isCodeMaster(userKey: string, userId: string): boolean {
   const value = getCodeConfig() || {};
   const masterKey = value?.master_key || [];
   const masterUserId = value?.master_id || [];
 
-  return masterKey.includes(userKey) || masterUserId.includes(userId);
+  return matches(masterKey, userKey) || matches(masterUserId, userId);
 }
 
 export function addCodeMaster(userKey: string): void {
@@ -106,7 +112,7 @@ export function isMaster(userKey: string, userId: string): boolean {
   const masterKey = value?.master_key || [];
   const masterUserId = value?.master_id || [];
 
-  return masterKey.includes(userKey) || masterUserId.includes(userId);
+  return matches(masterKey, userKey) || matches(masterUserId, userId);
 }
 
 /**
@@ -141,10 +147,9 @@ export function addAlertToken(alertTokenItem: { chatId: string; token: string; t
 
   // 检查是否已存在相同的项（基于chatId、token和type）
   const exists = val[appName][keyName].some(
-    (item: { chatId: string; token: string; type: 'message.create' | 'private.message.create' }) =>
-      item.chatId === alertTokenItem.chatId &&
+    (item: { chatId: string; token: string; type: 'message.create' | 'private.message.create' }) => item.chatId === alertTokenItem.chatId
       // item.token === alertTokenItem.token &&
-      item.type === alertTokenItem.type
+      && item.type === alertTokenItem.type
   );
 
   // 只有在不存在相同项时才添加
@@ -216,8 +221,7 @@ export function removeAlertToken(alertTokenItem: { chatId: string; token: string
 
   // 过滤掉匹配的项
   const filteredTokens = val[appName][keyName].filter(
-    (item: { chatId: string; token: string; type: 'message.create' | 'private.message.create' }) =>
-      !(item.chatId === alertTokenItem.chatId && item.token === alertTokenItem.token)
+    (item: typeof alertTokenItem) => !(item.chatId === alertTokenItem.chatId && item.token === alertTokenItem.token)
   );
 
   if (val[appName][keyName] === filteredTokens) {
@@ -247,8 +251,7 @@ export function removeAlertChat(alertChatIdItem: { chatId: string; type: 'messag
 
   // 过滤掉匹配的项
   const filteredTokens = val[appName][keyName].filter(
-    (item: { chatId: string; token: string; type: 'message.create' | 'private.message.create' }) =>
-      !(item.chatId === alertChatIdItem.chatId && item.type === alertChatIdItem.type)
+    (item: typeof alertChatIdItem) => !(item.chatId === alertChatIdItem.chatId && item.type === alertChatIdItem.type)
   );
 
   if (val[appName][keyName] === filteredTokens) {
@@ -289,8 +292,7 @@ export function addActionToken(actionTokenItem: {
 
   // 查找已存在项
   const existingIndex = val[appName][keyName].findIndex(
-    (item: { userRepoName: string; token: string; workflows: Array<{ name: string; branch: string; pathFile: string; url: string }> }) =>
-      item.userRepoName === actionTokenItem.userRepoName && item.token === actionTokenItem.token
+    (item: typeof actionTokenItem) => item.userRepoName === actionTokenItem.userRepoName && item.token === actionTokenItem.token
   );
 
   if (existingIndex > -1) {
