@@ -1,0 +1,23 @@
+node_modules/
+__pycache__/
+# Node dependencies
+node_modules
+/logs
+/dist
+/lib
+*.log
+.env.*
+yarn.lock
+*.memory-card.json
+/.data
+/alemon*
+/gui
+
+# Local development
+.DS_Store
+.env
+.eslintcache
+.cache/
+coverage/
+
+/.lvy/

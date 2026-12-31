@@ -1,23 +1,55 @@
 {
   "name": "alemonjs-code",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "仓库动态订阅",
   "author": "snowtafir, ningmengchongshui",
   "type": "module",
   "main": "./lib/index.js",
+  "files": [
+    "lib",
+    "README.md"
+  ],
   "exports": {
     ".": "./lib/index.js",
     "./package": "./package.json"
   },
+  "scripts": {
+    "dev": "lvy app.ts",
+    "app": "node index.js",
+    "view": "lvy app.ts --jsxp",
+    "test": "lvy build && node --check lib/index.js && node --test test/*.test.mjs",
+    "eslint": "eslint src --fix",
+    "lint": "eslint src",
+    "format": "prettier --write .",
+    "check-format": "prettier --check .",
+    "precommit": "lint-staged",
+    "server": "node index.js",
+    "dev-server": "lvy app.ts",
+    "dev-view": "lvy app.ts --jsxp"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix --max-warnings=0 --no-warn-ignored"
+    ],
+    "*.{json,md,yml,yaml,css,scss,html}": [
+      "prettier --write"
+    ]
+  },
   "dependencies": {
+    "@alemonjs/db": "^0.0.28",
+    "@alemonjs/discord": "^2.1.28",
+    "@alemonjs/kook": "^2.1.16",
+    "@alemonjs/onebot": "^2.1.24",
     "chalk": "^5.4.1",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.13",
-    "jsxp": "1.2.2",
-    "raw-body": "^3.0.0"
+    "jsxp": "1.5.1",
+    "raw-body": "^3.0.0",
+    "react": "^19.2.5"
   },
   "peerDependencies": {
     "alemonjs": "^2.1.0-alpha.37"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "gitHead": "de8198a18cf522a2c087bbcc73e55692dd9757f7"
 }
