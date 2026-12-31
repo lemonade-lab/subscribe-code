@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-code",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "仓库动态订阅",
   "author": "snowtafir, ningmengchongshui",
   "type": "module",
@@ -51,5 +51,5 @@
   "peerDependencies": {
     "alemonjs": "^2.1.0-alpha.37"
   },
-  "gitHead": "de8198a18cf522a2c087bbcc73e55692dd9757f7"
+  "gitHead": "910bdd142c8b403abe526d972df4e37d7b708150"
 }
