@@ -3,22 +3,22 @@ import vPlatform, { selects } from '@src/response/index';
 import { Text, useMessage } from 'alemonjs';
 
 // 指令格式：/codem -ga add <用户名/仓库名>:<分支名>:<workflow文件名>:<token>
-export const regular =
-  /^(\/code|!|！)m\s+(-ga|ga)\s+add\s+([a-zA-Z0-9_-]{1,39}\/[a-zA-Z0-9._-]{1,39}\s*(:|：)\s*[a-zA-Z0-9_-]\s*(:|：)\s*[a-zA-Z0-9_-]\s*(:|：)\s*[a-zA-Z0-9_]{40})?$/;
+export const regular
+  = /^(\/code)m\s+(-ga|ga)\s+add\s+([a-zA-Z0-9_-]{1,39}\/[a-zA-Z0-9._-]{1,39}\s*(:|：)\s*[a-zA-Z0-9_-]\s*(:|：)\s*[a-zA-Z0-9_-]\s*(:|：)\s*[a-zA-Z0-9_]{40})?$/;
 
 const res = onResponse(selects, async e => {
   const [message] = useMessage(e);
 
   // 需要是 主人
   if (!isMaster(e.UserKey, e.UserId) && !e.IsMaster) {
-    message.send(format(Text('你没有权限执行此操作')));
+    await message.send(format(Text('你没有权限执行此操作')));
 
     return;
   }
   if (e.name === 'private.message.create') {
     const match = e.MessageText.match(regular);
 
-    if (match && match[3]) {
+    if (match?.[3]) {
       const parts = match[3].split(/[:：]/);
       const userRepoName = parts[0].trim();
       const branch = parts[1].trim();
@@ -56,15 +56,15 @@ const res = onResponse(selects, async e => {
 
       if (addActionToken({ userRepoName: userRepoName, token: token, workflows: [workflows] })) {
         logger.info(`Github Action REST API已设置：\nuserRepoName: ${userRepoName}\nToken: ${token}`);
-        message.send(format(Text(`Github Action REST API已设置：\nuserRepoName: ${userRepoName}\nToken: ${token}`)));
+        await message.send(format(Text(`Github Action REST API已设置：\nuserRepoName: ${userRepoName}\nToken: ${token}`)));
       } else {
-        message.send(format(Text('Github Action REST API设置失败，已存在此仓库设置，如需修改请先删除原有设置')));
+        await message.send(format(Text('Github Action REST API设置失败，已存在此仓库设置，如需修改请先删除原有设置')));
       }
     } else {
-      message.send(format(Text('请输入正确的格式：/code -ga add <userName>/<RepoName>:<token>')));
+      await message.send(format(Text('请输入正确的格式：/code -ga add <userName>/<RepoName>:<token>')));
     }
   } else if (e.name === 'message.create') {
-    message.send(format(Text('请私聊执行设置 /code -ga add <userName>/<RepoName>:<token>')));
+    await message.send(format(Text('请私聊执行设置 /code -ga add <userName>/<RepoName>:<token>')));
   }
 });
 

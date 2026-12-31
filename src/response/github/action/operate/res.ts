@@ -3,7 +3,7 @@ import vPlatform, { selects } from '@src/response/index';
 import { Text, useMessage } from 'alemonjs';
 
 // 指令格式：/codem -ga opt <userName>/<RepoName> : <branch> : <WorkflowfileName>
-export const regular = /^(\/code|!|！)m\s+(-ga|ga)\s+opt\s+([a-zA-Z0-9_-]{1,39}\/[a-zA-Z0-9._-]{1,39}\s*(:|：)\s*[a-zA-Z0-9_-]\s*(:|：)[a-zA-Z0-9_-])?$/;
+export const regular = /^(\/code)m\s+(-ga|ga)\s+opt\s+([a-zA-Z0-9_-]{1,39}\/[a-zA-Z0-9._-]{1,39}\s*(:|：)\s*[a-zA-Z0-9_-]\s*(:|：)[a-zA-Z0-9_-])?$/;
 
 const res = onResponse(selects, async e => {
   const [message] = useMessage(e);
@@ -16,7 +16,7 @@ const res = onResponse(selects, async e => {
   }
   const match = e.MessageText.match(regular);
 
-  if (match && match[3]) {
+  if (match?.[3]) {
     const parts = match[3].split(/[:：]/);
     const userRepoName = parts[0].trim();
     const branch = parts[1].trim();
@@ -45,12 +45,14 @@ const res = onResponse(selects, async e => {
     }).then(res => res.json());
 
     if (response.status === 204) {
-      message.send(format(Text(`Github Action 已触发：\nuserRepoName: ${userRepoName}\nbranch: ${branch}\nfilePath: ${filePath}`)));
+      await message.send(format(Text(`Github Action 已触发：\nuserRepoName: ${userRepoName}\nbranch: ${branch}\nfilePath: ${filePath}`)));
     } else {
-      message.send(format(Text(`触发 Github Action 失败：\nuserRepoName: ${userRepoName}\nbranch: ${branch}\nfilePath: ${filePath}\n${response.message}`)));
+      await message.send(
+        format(Text(`触发 Github Action 失败：\nuserRepoName: ${userRepoName}\nbranch: ${branch}\nfilePath: ${filePath}\n${response.message}`))
+      );
     }
   } else {
-    message.send(format(Text('请输入正确的格式：/codem -ga opt <userName>/<RepoName> : <branch> : <WorkflowfileName>')));
+    await message.send(format(Text('请输入正确的格式：/codem -ga opt <userName>/<RepoName> : <branch> : <WorkflowfileName>')));
   }
 });
 

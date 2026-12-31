@@ -3,7 +3,7 @@ import vPlatform, { selects } from '@src/response/index';
 import { Text, useMessage } from 'alemonjs';
 
 // 指令格式：/code -al list
-export const regular = /^(\/code|!|！)u\s+(-al|al)\s+(list|l)/;
+export const regular = /^(\/code)u\s+(-al|al)\s+(list|l)/;
 
 const res = onResponse(selects, async e => {
   const [message] = useMessage(e);

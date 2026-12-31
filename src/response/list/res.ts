@@ -4,7 +4,7 @@ import vPlatform from '@src/response/index';
 import { isCodeMaster, isMaster, isWhiteUser } from '@src/models/config';
 import * as CodeData from '@src/models/code.data';
 
-export const regular = /^(\/code|!|！)\s+(-g\s+)?list(\s|$)/;
+export const regular = /^(\/code)\s+(-g\s+)?list(\s|$)/;
 
 const res = onResponse(selects, async e => {
   const [message] = useMessage(e);

@@ -4,7 +4,7 @@ import vPlatform from '@src/response/index';
 import * as CodeData from '@src/models/code.data';
 import { isCodeMaster, isMaster, isWhiteUser } from '@src/models/config';
 
-export const regular = /^(\/code|!|！)\s+add\s+(-g\s+)?(https?:\/\/)?(www\.)?(github\.com\/)?([a-zA-Z0-9_.-]+)\/([a-zA-Z0-9_.-]+)(\s+-g)?(\s|$)/;
+export const regular = /^(\/code)\s+add\s+(-g\s+)?(https?:\/\/)?(www\.)?(github\.com\/)?([a-zA-Z0-9_.-]+)\/([a-zA-Z0-9_.-]+)(\s+-g)?(\s|$)/;
 
 const extractRepoParts = (text: string): { origin: string; belong: string; name: string } | null => {
   // 匹配完整URL或简短格式

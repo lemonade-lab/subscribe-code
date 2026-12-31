@@ -3,7 +3,7 @@ import { useMention, useMessage } from 'alemonjs';
 import { addCodeMaster, isCodeMaster, isMaster } from '@src/models/config';
 import { ResultCode, Text } from 'alemonjs';
 
-export const regular = /^(\/code|!|！)m\s+add/;
+export const regular = /^(\/code)m\s+add/;
 
 const res = onResponse(selects, async e => {
   const [message] = useMessage(e);
