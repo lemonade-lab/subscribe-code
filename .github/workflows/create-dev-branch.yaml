@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: 检出代码库
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 检查分支
         if: github.ref != 'refs/heads/main'

@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: 检出代码库
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 根据时间戳生成分支名称
         id: generate-branch

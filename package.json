@@ -7,13 +7,25 @@
   "main": "./lib/index.js",
   "files": [
     "lib",
+    ".puppeteerrc.cjs",
     "README.md"
   ],
   "exports": {
     ".": "./lib/index.js",
     "./package": "./package.json"
   },
+  "alemonjs": {
+    "publish": {
+      "stripScripts": true,
+      "requiredFiles": [
+        "lib/index.js",
+        ".puppeteerrc.cjs",
+        "README.md"
+      ]
+    }
+  },
   "scripts": {
+    "release": "npx --yes --package=alemonjs@2.1.154 alemonc publish --no-tag",
     "dev": "lvy app.ts",
     "app": "node index.js",
     "view": "lvy app.ts --jsxp",

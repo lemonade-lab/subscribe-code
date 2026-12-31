@@ -14,21 +14,21 @@ jobs:
 
     steps:
       - name: 检出代码库
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 设置nodejs版本
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
 
       # - name: 缓存前端依赖
-      #   uses: actions/cache@v3
+      #   uses: actions/cache@v5
       #   with:
       #     path: frontend/node_modules
       #     key: ${{ runner.os }}-frontend-${{ hashFiles('frontend/yarn.lock') }}
 
       - name: 缓存游戏依赖
-        uses: actions/cache@v3
+        uses: actions/cache@v5
         with:
           path: node_modules
           key: ${{ runner.os }}-root-${{ hashFiles('yarn.lock') }}
