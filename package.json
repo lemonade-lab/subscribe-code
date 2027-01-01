@@ -1,19 +1,31 @@
 {
   "name": "alemonjs-code",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "仓库动态订阅",
   "author": "snowtafir, ningmengchongshui",
   "type": "module",
   "main": "./lib/index.js",
   "files": [
     "lib",
+    ".puppeteerrc.cjs",
     "README.md"
   ],
   "exports": {
     ".": "./lib/index.js",
     "./package": "./package.json"
   },
+  "alemonjs": {
+    "publish": {
+      "stripScripts": true,
+      "requiredFiles": [
+        "lib/index.js",
+        ".puppeteerrc.cjs",
+        "README.md"
+      ]
+    }
+  },
   "scripts": {
+    "release": "npx --yes --package=alemonjs@2.1.154 alemonc publish --no-tag",
     "dev": "lvy app.ts",
     "app": "node index.js",
     "view": "lvy app.ts --jsxp",
@@ -44,12 +56,12 @@
     "chalk": "^5.4.1",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.13",
-    "jsxp": "1.5.1",
+    "jsxp": "1.6.0",
     "raw-body": "^3.0.0",
     "react": "^19.2.5"
   },
   "peerDependencies": {
     "alemonjs": "^2.1.0-alpha.37"
   },
-  "gitHead": "910bdd142c8b403abe526d972df4e37d7b708150"
+  "gitHead": "28edb335b8de48c5f3a094e4709393cdfd7989e8"
 }
